@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSW Cement | Quality Construction Starts Here</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        color: #17202b;
+        background: #ffffff;
+      }
+
+      :root {
+        --red: #e21d2b;
+        --dark: #101b2b;
+        --grey: #f5f6f8;
+      }
+
+      /* NAVBAR */
+
+      header {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(18px) saturate(180%);
+        -webkit-backdrop-filter: blur(18px) saturate(180%);
+
+        padding: 18px 7%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+
+        transition: 0.3s ease;
+      }
+
+      .logo {
+        font-size: 25px;
+        font-weight: 900;
+        color: var(--red);
+        letter-spacing: -1px;
+      }
+
+      .logo span {
+        color: var(--dark);
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+      }
+
+      nav a {
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 10px 15px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        transition: 0.3s ease;
+      }
+
+      nav a:hover {
+        background: rgba(255, 255, 255, 0.25);
+        color: #ffffff;
+      }
+
+      .nav-btn {
+        background: var(--red);
+        color: white;
+        padding: 12px 22px;
+        border-radius: 5px;
+      }
+
+      .nav-btn:hover {
+        background: #bd1521;
+        color: white;
+      }
+
+      /* HERO SECTION */
+
+      .hero {
+        min-height: 590px;
+        padding: 100px 8%;
+        display: flex;
+        align-items: center;
+
+        background:
+          linear-gradient(
+            90deg,
+            rgba(10, 20, 35, 0.85),
+            rgba(10, 20, 35, 0.35)
+          ),
+          url("https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1800")
+            center/cover;
+
+        color: white;
+        transition: background-image 1s ease-in-out;
+      }
+
+      .hero-content {
+        max-width: 680px;
+      }
+
+      .hero-tag {
+        color: #ff626b;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 3px;
+        margin-bottom: 22px;
+      }
+
+      .hero {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background: none;
+      }
+
+      .hero::before,
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+
+        transition: opacity 1.5s ease-in-out;
+      }
+
+      .hero::before {
+        background-image:
+          linear-gradient(90deg, rgba(10, 20, 35, 0.9), rgba(10, 20, 35, 0.4)),
+          url("https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1800");
+
+        opacity: 1;
+      }
+
+      .hero::after {
+        opacity: 0;
+      }
+
+      .hero-slide {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        opacity: 0;
+        transition: opacity 1.5s ease-in-out;
+      }
+
+      .hero-slide.active {
+        opacity: 1;
+      }
+
+      .hero h1 {
+        font-size: clamp(38px, 5.5vw, 65px);
+        font-weight: 900;
+        line-height: 1.12;
+        margin-bottom: 22px;
+      }
+
+      .hero h1 span {
+        color: #ff424e;
+      }
+
+      .hero p {
+        font-size: 16px;
+        line-height: 1.8;
+        color: #d7dce5;
+        margin-bottom: 32px;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 15px 27px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+        transition: 0.3s;
+      }
+
+      .btn-red {
+        background: var(--red);
+        color: white;
+      }
+
+      .btn-red:hover {
+        background: #bd1521;
+        transform: translateY(-3px);
+      }
+
+      .btn-outline {
+        border: 1px solid white;
+        color: white;
+      }
+
+      .btn-outline:hover {
+        background: white;
+        color: var(--dark);
+      }
+
+      /* TRUST SECTION */
+
+      .trust {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        padding: 30px 8%;
+        background: var(--red);
+        color: white;
+        text-align: center;
+        gap: 20px;
+      }
+
+      .trust h3 {
+        font-size: 17px;
+        margin-bottom: 6px;
+      }
+
+      .trust p {
+        font-size: 12px;
+        opacity: 0.9;
+      }
+
+      /* SECTION COMMON */
+
+      section {
+        padding: 85px 8%;
+      }
+
+      .section-heading {
+        text-align: center;
+        margin-bottom: 45px;
+      }
+
+      .section-heading small {
+        color: var(--red);
+        font-weight: 800;
+        letter-spacing: 2px;
+      }
+
+      .section-heading h2 {
+        font-size: 35px;
+        color: var(--dark);
+        margin: 13px 0;
+      }
+
+      .section-heading p {
+        color: #777;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      /* PRICE SECTION */
+
+      .prices {
+        background: var(--grey);
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+      }
+
+      .product-card {
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+        transition: 0.3s;
+        border: 1px solid #eee;
+      }
+
+      .product-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      }
+
+      .product-image {
+        height: 210px;
+        background: #e8e8e8;
+        overflow: hidden;
+      }
+
+      .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.4s;
+      }
+
+      .product-card:hover img {
+        transform: scale(1.06);
+      }
+
+      .product-info {
+        padding: 25px;
+      }
+
+      .product-info h3 {
+        font-size: 19px;
+        margin-bottom: 10px;
+        color: var(--dark);
+      }
+
+      .product-info p {
+        color: #777;
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .price-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 22px 0;
+        padding-top: 17px;
+        border-top: 1px solid #eee;
+      }
+
+      .price {
+        font-size: 25px;
+        font-weight: 900;
+        color: var(--red);
+      }
+
+      .price small {
+        display: block;
+        color: #999;
+        font-size: 11px;
+        font-weight: 500;
+      }
+
+      .product-info .btn {
+        display: block;
+        text-align: center;
+      }
+
+      /* WHY CHOOSE US */
+
+      .why-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+
+      .why-card {
+        padding: 30px;
+        border: 1px solid #eee;
+        border-radius: 9px;
+        transition: 0.3s;
+      }
+
+      .why-card:hover {
+        border-color: var(--red);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+
+      .why-icon {
+        width: 55px;
+        height: 55px;
+        background: #fff0f1;
+        color: var(--red);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 25px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+      }
+
+      .why-card h3 {
+        margin-bottom: 12px;
+        font-size: 18px;
+      }
+
+      .why-card p {
+        color: #777;
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+      /* CONTACT */
+
+      .contact {
+        background: var(--dark);
+        color: white;
+        text-align: center;
+      }
+
+      .contact h2 {
+        font-size: 38px;
+        margin-bottom: 18px;
+      }
+
+      .contact p {
+        color: #c8ced8;
+        line-height: 1.8;
+        margin-bottom: 30px;
+      }
+
+      .contact-details {
+        margin-top: 30px;
+        font-size: 14px;
+        line-height: 2;
+      }
+
+      /* FOOTER */
+
+      footer {
+        padding: 25px 8%;
+        background: #0a1220;
+        color: #aaa;
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        flex-wrap: wrap;
+        font-size: 12px;
+      }
+
+      footer strong {
+        color: white;
+      }
+
+      /* FLOATING WHATSAPP */
+
+      .whatsapp {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        background: #20c766;
+        color: white;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 26px;
+        text-decoration: none;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        z-index: 99;
+      }
+
+      /* MOBILE RESPONSIVE */
+
+      @media (max-width: 850px) {
+        nav {
+          gap: 12px;
+        }
+
+        nav a {
+          font-size: 12px;
+        }
+
+        .product-grid,
+        .why-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 600px) {
+        header {
+          padding: 17px 5%;
+          flex-wrap: wrap;
+          gap: 15px;
+        }
+
+        nav {
+          width: 100%;
+          justify-content: space-between;
+          gap: 5px;
+        }
+
+        nav a {
+          font-size: 11px;
+        }
+
+        .nav-btn {
+          padding: 9px 11px;
+        }
+
+        .hero {
+          min-height: 520px;
+          padding: 75px 7%;
+        }
+
+        .trust {
+          grid-template-columns: 1fr;
+          gap: 22px;
+        }
+
+        section {
+          padding: 65px 6%;
+        }
+
+        .section-heading h2 {
+          font-size: 27px;
+        }
+
+        .product-grid,
+        .why-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .contact h2 {
+          font-size: 29px;
+        }
+
+        footer {
+          text-align: center;
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+
+    <header>
+      <div class="logo">JSW <span>CEMENT</span></div>
+
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#prices">Prices</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="nav-btn">Contact Us</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="hero-tag">BUILDING A STRONGER TOMORROW</div>
+
+        <h1>
+          Strong Foundations.<br />
+          <span>Stronger Futures.</span>
+        </h1>
+
+        <p>
+          Explore quality JSW Cement products at competitive prices. Get the
+          latest price details, enquire about bulk orders and connect directly
+          with our sales team.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#prices" class="btn btn-red"> View Cement Prices </a>
+
+          <a href="tel:+918341412319" class="btn btn-outline"> Call Us Now </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST -->
+
+    <div class="trust">
+      <div>
+        <h3>Quality Products</h3>
+        <p>Explore cement options for construction</p>
+      </div>
+
+      <div>
+        <h3>Competitive Pricing</h3>
+        <p>Check our latest available prices</p>
+      </div>
+
+      <div>
+        <h3>Direct Enquiries</h3>
+        <p>Speak directly with our sales team</p>
+      </div>
+    </div>
+
+    <!-- CEMENT PRICES -->
+
+    <section class="prices" id="prices">
+      <div class="section-heading">
+        <small>OUR PRODUCTS</small>
+
+        <h2>Cement Products & Prices</h2>
+
+        <p>
+          Explore available cement products and their indicative prices. Contact
+          us to confirm today's rates and availability.
+        </p>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <!-- Products are generated using JavaScript -->
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+
+    <section id="about">
+      <div class="section-heading">
+        <small>WHY CHOOSE US</small>
+
+        <h2>Your Trusted Cement Partner</h2>
+
+        <p>
+          Making it easier for builders, contractors and homeowners to find
+          cement products.
+        </p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">₹</div>
+          <h3>Transparent Pricing</h3>
+          <p>
+            View product prices and contact our team for the latest quotations.
+          </p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-icon">✓</div>
+          <h3>Quality Assurance</h3>
+          <p>
+            Explore cement products from the JSW Cement range for different
+            construction requirements.
+          </p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-icon">☎</div>
+          <h3>Easy Communication</h3>
+          <p>
+            Call or WhatsApp us directly for product enquiries and bulk order
+            requirements.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="contact" id="contact">
+      <h2>Looking for Cement?</h2>
+
+      <p>
+        Get in touch with us for today's prices, product availability and bulk
+        order enquiries.
+      </p>
+
+      <div class="hero-buttons" style="justify-content: center">
+        <a href="tel:+918341412319" class="btn btn-red"> Call Now </a>
+
+        <a
+          href="https://wa.me/919876543210"
+          target="_blank"
+          class="btn btn-outline"
+        >
+          WhatsApp Us
+        </a>
+      </div>
+
+      <div class="contact-details">
+        <p>Phone: +91 8341412319</p>
+        <p>
+          Location: D.NO. 9-61-9, JSW Building, Beside ICIC Bank, BRP Road, One
+          Town, VIJAYAWADA-1.
+        </p>
+        <p>Email: cementhouseind@gmail.com</p>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+      <p><strong>JSW CEMENT</strong> | Cement Enquiry Website</p>
+
+      <p>© 2026. All Rights Reserved.</p>
+    </footer>
+
+    <!-- WHATSAPP FLOATING BUTTON -->
+
+    <a
+      href="https://wa.me/918341412319"
+      target="_blank"
+      class="whatsapp"
+      title="WhatsApp"
+    >
+      ☎
+    </a>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+      // EDIT PRODUCT PRICES HERE
+      // These are sample prices, not official JSW Cement rates.
+
+      const products = [
+        {
+          name: "JSW Portland Slag Cement",
+          description:
+            "Suitable for a wide range of construction applications.",
+          price: 380,
+          image:
+            "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700",
+        },
+
+        {
+          name: "JSW Portland Pozzolana Cement",
+          description: "A cement option for general construction requirements.",
+          price: 360,
+          image:
+            "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700",
+        },
+
+        {
+          name: "JSW Ordinary Portland Cement",
+          description: "Explore cement options for structural construction.",
+          price: 400,
+          image:
+            "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=700",
+        },
+      ];
+
+      const productGrid = document.getElementById("productGrid");
+
+      // HERO BACKGROUND SLIDESHOW
+
+      const heroImages = [
+        "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1800",
+        "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1800",
+        "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=1800",
+        "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1800",
+      ];
+
+      let currentImage = 0;
+      let activeLayer = 0;
+
+      const hero = document.querySelector(".hero");
+
+      const layers = [
+        document.createElement("div"),
+        document.createElement("div"),
+      ];
+
+      layers.forEach((layer) => {
+        layer.className = "hero-slide";
+        hero.prepend(layer);
+      });
+
+      layers[0].style.backgroundImage = `linear-gradient(90deg, rgba(10,20,35,.90), rgba(10,20,35,.40)), url("${heroImages[0]}")`;
+
+      layers[0].classList.add("active");
+
+      heroImages.slice(1).forEach((src) => {
+        const img = new Image();
+        img.src = src;
+      });
+
+      setInterval(() => {
+        currentImage = (currentImage + 1) % heroImages.length;
+
+        const nextLayer = 1 - activeLayer;
+
+        layers[nextLayer].style.backgroundImage =
+          `linear-gradient(90deg, rgba(10,20,35,.90), rgba(10,20,35,.40)), url("${heroImages[currentImage]}")`;
+
+        layers[nextLayer].classList.add("active");
+        layers[activeLayer].classList.remove("active");
+
+        activeLayer = nextLayer;
+      }, 3000);
+
+      products.forEach((product) => {
+        productGrid.innerHTML += `
+
+                <div class="product-card">
+
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+
+                    <div class="product-info">
+
+                        <h3>${product.name}</h3>
+
+                        <p>${product.description}</p>
+
+                        <div class="price-row">
+
+                            <div class="price">
+                                ₹${product.price}
+                                <small>Per 50 kg bag (sample price)</small>
+                            </div>
+
+                        </div>
+
+                        <a href="tel:+918341412319" class="btn btn-red">
+                            Enquire Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+            `;
+      });
+    </script>
+  </body>
+</html>
